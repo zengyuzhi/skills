@@ -10,6 +10,8 @@ Personal agent skills for Claude Code / Codex. Written in Chinese.
 | --- | --- |
 | [cross-model-review](cross-model-review/) | 多模型评审：Astra（GPT）挑刺，Argon（Gemini）按 stop-that-shit 判断哪些是真需要、哪些是过度工程，协调者对照代码核对后合并。审设计时两边同时派；审代码、PR 时先评审、再筛选。 |
 
+cross-model-review 的分工思路借鉴自 [@fanxing321 的这条帖子](https://x.com/fanxing321/status/2114668139887968698)：GPT 最悲观，适合挑刺；Gemini 乐观、架构感好，适合判断哪些问题是真问题。
+
 ## 安装
 
 ```sh

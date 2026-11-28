@@ -1,5 +1,5 @@
 interface:
   display_name: "Engineering Standards"
-  short_description: "Structural standards for design, implementation, testing, and review"
+  short_description: "Structural standards for design, implementation, testing, review, and audit"
 policy:
   allow_implicit_invocation: false

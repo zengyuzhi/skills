@@ -106,13 +106,13 @@ One word can mean different things in different modules: the user in auth, the u
 - **Applies when** the target adds or changes a struct, an enum, a status or mode field, a nullable column, or the decoding of input.
 - **Collect** the type definitions, the column types and constraints in the migration, and every place the fields are set.
 - **Judge**:
-  - Try to write down one value the types and constraints allow that the business says is impossible, such as `{isLoading: true, error: set}` or a mode column holding a string outside the enum. Each such value is a finding. The fix is a discriminated union (a tagged union, an enum with data), or a constraint: `{isLoading, data, error}` becomes `Loading | Success(data) | Failure(error)`.
+  - Try to write down one value the types and constraints allow that the business says is impossible, such as `{isLoading: true, error: set}` or a mode column holding a string outside the enum. Each such value is a finding. The fix is a discriminated union (a tagged union, an enum with data), or a constraint: `{isLoading, data, error}` becomes `Loading | Success(data) | Failure(error)`. A screen's view state is one such union, with a variant for every state it can show (empty, error, partial); `interface-standards` 7 judges how each looks.
   - Find where raw input (request, config, database row) becomes a typed value. It should happen once, at the entry point, into a type that carries its constraints. A null check or re-validation further inside is a finding.
 - **Artifact**: each type as written, with the impossible value it allows or "none constructible".
 
 ### 6. State machines
 
-- **Applies when** the target has a status, state, mode, or phase field, or booleans that change over an object's lifetime: an order, a task, an agent loop, a multi-step form.
+- **Applies when** the target has a status, state, mode, or phase field, or booleans that change over an object's lifetime: an order, a task, an agent loop, a multi-step form, an optimistic UI update (pending, confirmed, rolled back).
 - **Collect** every assignment to the field and every branch on it (`rg` the field name and its constants).
 - **Judge** the transition table built from those assignments:
   - Can every state reach a terminal state?
@@ -185,7 +185,8 @@ Each part can pass its tests while the whole leaks on timeouts, retries, restart
   - runs twice: an idempotency key, a dedupe check, or a unique constraint;
   - commit result unknown, or a stale read: one authoritative status to check, and a reconcile step;
   - stopped halfway: a transaction, a resumable step, or a compensating action;
-  - two writers or out of order: a version check, a lock, or a merge rule.
+  - two writers or out of order: a version check, a lock, or a merge rule;
+  - shown before the server confirms (an optimistic update), or offered with undo: a rollback when the server rejects, and any external effect (email, notification, webhook, payment) held until the undo window closes.
 
   A recovery is closed when it names what detects the failure, what action runs, what holds afterwards, and who is told when it does not converge. Skip outcomes the design cannot reach; a reversible, in-process choice needs no state machine.
 - **Artifact**: a table: effect, failure, behavior with `file:line` or gap, control.

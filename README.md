@@ -11,7 +11,7 @@ Personal agent skills for Claude Code / Codex. cross-model-review is written in 
 | [cross-model-review](cross-model-review/) | 多模型评审：OpenAI 的模型挑刺，Gemini 的模型按 stop-that-shit 判断哪些是真需要、哪些是过度工程，Claude 的模型对照代码核对后合并；每次按当前能派到的模型分配角色。审设计时两边同时派；审代码、PR 时先评审、再筛选。也能比稿：几家各写一版，选底版再嫁接。 |
 | [engineering-standards](engineering-standards/) | 设计、开发、测试、审查、体检时用的十一条结构标准：公理设计矩阵、依赖方向、深模块、限界上下文、非法状态不可表示、状态机、函数式核心、契约、属性测试、架构规则进 CI、失败路径与恢复。每条写明什么时候适用、去代码里收集什么、怎么判断、交出什么产物；每条发现都要带 `文件:行` 和后果。只能手动调用：`/engineering-standards 阶段 对象`，比如 `/engineering-standards review 这次的支付改动`。 |
 
-cross-model-review 的分工思路借鉴自 [@fanxing321 的这条帖子](https://x.com/fanxing321/status/2114668139887968698)：GPT 最悲观，适合挑刺；Gemini 乐观、架构感好，适合判断哪些问题是真问题。「问题要用一次运行证明、按意图判断算不算数」借鉴自 Cursor 的 [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) 和 [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md)；比稿借鉴自 [arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md)。
+cross-model-review 的分工思路借鉴自 [@fanxing321 的这条帖子](https://x.com/fanxing321/status/2114668139887968698)：GPT 最悲观，适合挑刺；Gemini 乐观、架构感好，适合判断哪些问题是真问题。各家的短处（GPT 爱把问题做大、夹带多余修改，Gemini 浅、容易漏安全细节，Claude 注释和测试写得多）参考了一位网友 12 月对 GPT-6.3 Astra、Gemini 4 Neon、Claude Opus 5.5 和 Fable 5.2 的实测对比。「问题要用一次运行证明、按意图判断算不算数」借鉴自 Cursor 的 [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) 和 [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md)；比稿借鉴自 [arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md)。
 
 ## 安装
 

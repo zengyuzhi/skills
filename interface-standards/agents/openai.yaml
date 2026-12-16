@@ -1,5 +1,5 @@
 interface:
   display_name: "Interface Standards"
-  short_description: "Interaction standards for designing, building, and reviewing a user interface"
+  short_description: "Standards for designing, building, and reviewing a user interface"
 policy:
   allow_implicit_invocation: false

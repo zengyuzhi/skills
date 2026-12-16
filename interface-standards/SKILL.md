@@ -1,13 +1,13 @@
 ---
 name: interface-standards
-description: Interaction standards for designing, building, and reviewing a user interface - self-explanatory, progressive disclosure, spatial continuity, keyboard-first, optimistic updates, undo over confirm, edge states, context awareness, intent-driven. Manual invocation only.
+description: Standards for designing, building, and reviewing a user interface - self-explanatory, progressive disclosure, spatial continuity, keyboard-first, optimistic updates, undo over confirm, edge states, context awareness, intent-driven, spacing that shows structure. Manual invocation only.
 argument-hint: "phase + screen or flow, e.g. \"review the card detail page\" or \"design the invite flow\""
 disable-model-invocation: true
 ---
 
 # Interface Standards
 
-Nine standards for how an interface behaves while someone uses it: what they can understand, reach, undo, and keep track of. Each standard is a procedure: when it applies, what to collect, how to judge it, and the **artifact** to show. Visual craft (type, color, spacing, motion), accessibility audits, and copy wording are out of scope: `impeccable`, `interface-review`, and `better-writing` cover those. The repo's design system, `DESIGN.md`, and product docs win over this skill.
+Ten standards for how an interface works for the person using it: what they can understand, reach, undo, and keep track of, and whether its spacing shows what belongs together. Each standard is a procedure: when it applies, what to collect, how to judge it, and the **artifact** to show. Other visual craft (type, color, motion), accessibility audits, and copy wording are out of scope: `impeccable`, `interface-review`, and `better-writing` cover those. The repo's design system, `DESIGN.md`, and product docs win over this skill.
 
 The evidence is the running interface. Code shows what could happen; a screenshot and an action path show what does.
 
@@ -24,9 +24,9 @@ The evidence is the running interface. Code shows what could happen; a screensho
 
 3. **Run every standard**, in order. For each one, test **Applies when** against the target and name what triggered it, or say nothing did. Then **Collect**, **Judge**, and show the **Artifact**.
    - Every finding cites what you observed (a screenshot path, an action path, or the output you saw) and the `file:line` that causes it.
-   - Every finding names the **cost** a user pays: an extra step, a wrong guess, a lost position, a wait, lost work, or a dead end. A standard left unmet with no cost is not a finding. A simple screen that works stays as it is.
+   - Every finding names the **cost** a user pays: an extra step, a wrong guess, a lost position, a misread group, a wait, lost work, or a dead end. A standard left unmet with no cost is not a finding. A simple screen that works stays as it is.
    - Prefer the fix that removes something (a step, a dialog, a field) over the fix that adds a control, a setting, a tooltip, or an onboarding hint.
-   - A problem you notice outside the nine goes in one closing line, **Outside the standards**, with its evidence.
+   - A problem you notice outside the ten goes in one closing line, **Outside the standards**, with its evidence.
 
 4. **Act by phase.** Design: change the design and redraw the artifact. Implementation: fix it in the change being written, then repeat the action path and screenshot again. Review: report only.
 
@@ -40,9 +40,9 @@ The evidence is the running interface. Code shows what could happen; a screensho
 
 | Phase | Done when |
 | --- | --- |
-| Design | Every screen state is drawn (standard 7); the main task's action path is written and has no step the user could skip; each destructive action is marked undo or confirm with its reason |
-| Implementation | The action path runs in the browser with keyboard only; every optimistic action was seen rolling back on a forced failure; every state from standard 7 was seen on screen |
-| Review | Each of the nine has an artifact or a named reason it does not apply; every finding has its observation and its cost |
+| Design | Every screen state is drawn (standard 7); the main task's action path is written and has no step the user could skip; each destructive action is marked undo or confirm with its reason; every gap is assigned a token by relationship (standard 10) |
+| Implementation | The action path runs in the browser with keyboard only; every optimistic action was seen rolling back on a forced failure; every state from standard 7 was seen on screen; the rendered gaps match the spacing table from standard 10 |
+| Review | Each of the ten has an artifact or a named reason it does not apply; every finding has its observation and its cost |
 
 ## Standards
 
@@ -156,3 +156,23 @@ The interface is organised around what people want to get done, not around how t
   - Does reaching the goal take the user through the system's internal order (create the record, then the link, then the permission) when one action could do it?
   - Count the steps. Each step the goal does not need is a finding.
 - **Artifact**: the goal, the current action path with its step count, and the shortest path the system could support.
+
+### 10. Spacing shows structure
+
+Distance tells the user what belongs together. Every gap comes from one product-wide scale in multiples of 4, through a token chosen by how the elements relate.
+
+- **Applies when** the target adds or changes a layout, or places elements next to or inside each other.
+- **Collect**:
+  - The repo's spacing scale and tokens: CSS variables, the Tailwind theme, `DESIGN.md`. A scale the repo already has is the scale to use.
+  - The relationship tree of the screen, drawn from meaning, not from the DOM: page, sections, groups, items, parts of an item.
+  - The rendered distance at each level of that tree, measured in the browser between visible edges. Margins, padding, and line height add up, so the class name alone does not give it.
+- **Judge** the distances against the tree, using the Gestalt principles:
+  - **Proximity**: is each gap larger than every gap nested inside it? Equal gaps at two levels, or a label as close to the field above as to its own, make the user guess the grouping. `better-layout` gives the starting ratio (between groups at least twice within) and the grouping recipes.
+  - **Common region**: is a container's padding at least the gap between the things in it, so the contents read as one unit?
+  - **Similarity**: does the same relationship get the same token everywhere in the product? Two lists of the same kind with different row gaps read as two different things.
+  - **Continuity**: do siblings share an edge, with one step of indent per level of nesting?
+  - Is the token named for the relationship (within an item, between items, between groups, between sections) or mapped to one in the design system? A raw pixel value, or a step picked by eye, is what drifts.
+  - Off-scale values that are right: hairlines and borders, and an optical correction with its reason stated. An off-scale value that misleads nobody goes in the artifact, not in the findings.
+
+  In a repo with no scale, design work defines one: the few steps the relationship tree needs, each with its relationship. A change to a single screen uses the values already around it and reports the missing scale under **Outside the standards**.
+- **Artifact**: the spacing table, outermost level first: relationship, the elements, token, rendered px, larger than the level inside it (yes/no).
